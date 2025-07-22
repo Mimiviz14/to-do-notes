@@ -1,0 +1,19 @@
+<%- include('partials/_header') %>
+
+    <h2>Edytuj Zadanie</h2>
+    <%- messages() %>
+
+    <form action="/tasks/edit/<%= task.id %>" method="POST" class="edit-task-form">
+        <div class="form-group">
+            <label for="content">Treść zadania:</label>
+            <input type="text" id="content" name="content" value="<%= task.content %>" required>
+        </div>
+        <div class="form-group">
+            <label for="due_date">Termin:</label>
+            <input type="date" id="due_date" name="due_date" value="<%= task.due_date ? task.due_date.toISOString().substring(0, 10) : '' %>">
+        </div>
+        <button type="submit" class="button">Zapisz Zmiany</button>
+        <a href="/tasks" class="button secondary-btn">Anuluj</a>
+    </form>
+
+<%- include('partials/_footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/_header') %>
+
+    <h2>Edytuj Notatkę</h2>
+    <%- messages() %>
+
+    <form action="/notes/edit/<%= note.id %>" method="POST" class="edit-note-form">
+        <div class="form-group">
+            <label for="title">Tytuł:</label>
+            <input type="text" id="title" name="title" value="<%= note.title %>" required>
+        </div>
+        <div class="form-group">
+            <label for="content">Treść:</label>
+            <textarea id="content" name="content" rows="10" required><%= note.content %></textarea>
+        </div>
+        <div class="form-group">
+            <label for="category">Kategoria:</label>
+            <input type="text" id="category" name="category" value="<%= note.category || '' %>">
+        </div>
+        <button type="submit" class="button">Zapisz Zmiany</button>
+        <a href="/notes" class="button secondary-btn">Anuluj</a>
+    </form>
+
+<%- include('partials/_footer') %>

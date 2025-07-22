@@ -1,0 +1,45 @@
+<%- include('partials/_header') %>
+
+    <h2>Twoje Zadania</h2>
+
+    <form action="/tasks" method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Szukaj zadań..." value="<%= query.search || '' %>">
+        <button type="submit">Szukaj</button>
+    </form>
+
+    <ul class="tasks-list">
+        <% if (tasks.length === 0) { %>
+            <p>Nie masz jeszcze żadnych zadań.</p>
+        <% } else { %>
+            <% tasks.forEach(task => { %>
+                <li class="task-item <%= task.completed ? 'completed' : '' %>">
+                    <div class="task-content">
+                        <form action="/tasks/toggle/<%= task.id %>" method="POST" class="toggle-form">
+                            <input type="checkbox" <%= task.completed ? 'checked' : '' %> onchange="this.form.submit()">
+                        </form>
+                        <span class="task-text"><%= task.content %></span>
+                        <% if (task.due_date) { %>
+                            <span class="task-due-date">Termin: <%= new Date(task.due_date).toLocaleDateString('pl-PL') %></span>
+                        <% } %>
+                        <span class="task-created-at">Dodano: <%= new Date(task.created_at).toLocaleString('pl-PL') %></span>
+                    </div>
+                    <div class="task-actions">
+                        <a href="/tasks/edit/<%= task.id %>" class="button">Edytuj</a>
+                        <form action="/tasks/delete/<%= task.id %>" method="POST" class="delete-form">
+                            <button type="submit" class="button delete-btn">Usuń</button>
+                        </form>
+                    </div>
+                </li>
+            <% }); %>
+        <% } %>
+    </ul>
+
+    <h3>Dodaj Nowe Zadanie</h3>
+    <form action="/tasks/add" method="POST" class="add-task-form">
+        <input type="text" name="content" placeholder="Opis zadania" required>
+        <label for="due_date">Termin:</label>
+        <input type="date" id="due_date" name="due_date">
+        <button type="submit" class="button">Dodaj Zadanie</button>
+    </form>
+
+<%- include('partials/_footer') %>

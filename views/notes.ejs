@@ -1,0 +1,35 @@
+<%- include('partials/_header') %>
+
+    <h2>Twoje Notatki</h2>
+
+    <form action="/notes/add" method="POST" class="add-note-form">
+        <input type="text" name="title" placeholder="Tytuł notatki" required>
+        <textarea name="content" placeholder="Treść notatki" rows="5" required></textarea>
+        <input type="text" name="category" placeholder="Kategoria (opcjonalnie)">
+        <button type="submit" class="button">Dodaj Notatkę</button>
+    </form>
+
+    <div class="notes-grid">
+        <% if (notes.length === 0) { %>
+            <p>Nie masz jeszcze żadnych notatek.</p>
+        <% } else { %>
+            <% notes.forEach(note => { %>
+                <div class="note">
+                    <h3><%= note.title %></h3>
+                    <p><%= note.content %></p>
+                    <div class="note-meta">
+                        <span class="note-category"><%= note.category || 'Brak kategorii' %></span>
+                        <span class="note-date">Dodano: <%= new Date(note.created_at).toLocaleString('pl-PL') %></span>
+                    </div>
+                    <div class="note-actions">
+                        <a href="/notes/edit/<%= note.id %>" class="button">Edytuj</a>
+                        <form action="/notes/delete/<%= note.id %>" method="POST" class="delete-form">
+                            <button type="submit" class="button delete-btn">Usuń</button>
+                        </form>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+
+<%- include('partials/_footer') %>

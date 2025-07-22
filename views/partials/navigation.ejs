@@ -1,0 +1,18 @@
+<header>
+    <div class="header-content">
+        <a href="/tasks" class="logo">TodoApp</a>
+        <nav>
+            <ul>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <li><a href="/tasks" class="nav-link">Zadania</a></li>
+                    <li><a href="/notes" class="nav-link">Notatki</a></li>
+                    <li class="user-info">Witaj, <%= user.username %>!</li>
+                    <li><a href="/logout" class="nav-link logout-btn">Wyloguj</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="nav-link">Logowanie</a></li>
+                    <li><a href="/register" class="nav-link">Rejestracja</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </div>
+</header>

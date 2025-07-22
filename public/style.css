@@ -1,0 +1,449 @@
+/* Import nowoczesnych czcionek z Google Fonts - bardziej eleganckie i 'miękkie' */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap');
+
+/* --- Podstawowe Style --- */
+body {
+  font-family: 'Montserrat', sans-serif; /* Bardziej nowoczesna i uniwersalna czcionka */
+  background: linear-gradient(to bottom right, #f7f3f2, #fbf8f7); /* Delikatny gradient tła */
+  color: #5d4a4a; /* Ciemny, ale ciepły odcień tekstu */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+a {
+  color: #e094a9; /* Subtelny różowy */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #c77c90; /* Ciemniejszy różowy przy najechaniu */
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif; /* Elegancka, dekoracyjna czcionka dla nagłówków */
+  color: #b36b7b; /* Ciemniejszy, ciepły róż */
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* --- Kontener i Layout --- */
+.container {
+  width: 90%;
+  max-width: 850px; /* Nieco szerszy kontener */
+  background: white;
+  padding: 2.5rem; /* Większy padding */
+  border-radius: 15px; /* Bardziej zaokrąglone rogi */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Delikatniejszy, ale bardziej rozproszony cień */
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid #f0e0e0; /* Delikatna ramka */
+}
+
+.auth-container {
+    max-width: 450px; /* Trochę szerszy dla formularzy logowania/rejestracji */
+    text-align: center;
+}
+
+/* --- Nagłówek i Nawigacja --- */
+header {
+  width: 100%;
+  background-color: #f5e1e6; /* Jasny, pudrowy róż */
+  color: #885c6d; /* Ciemniejszy odcień różu dla tekstu */
+  padding: 1.2rem 0; /* Większy padding */
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05); /* Lżejszy cień */
+  border-bottom: 1px solid #f0d0d5; /* Delikatna dolna linia */
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 25px; /* Większy padding boczny */
+}
+
+header .logo a {
+  color: #b36b7b; /* Ciemniejszy róż dla logo */
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; /* Większe logo */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px; /* Większy odstęp między elementami menu */
+}
+
+header ul li a {
+  color: #885c6d;
+  font-weight: 500; /* Umiarkowana grubość czcionki */
+  padding: 0.7rem 1.2rem; /* Większy padding */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 8px; /* Bardziej zaokrąglone rogi */
+}
+
+header ul li a:hover {
+  background-color: #fcebeb; /* Bardzo jasny róż przy najechaniu */
+  color: #b36b7b; /* Logo-kolor przy najechaniu */
+  text-decoration: none;
+}
+
+.user-info {
+    color: #a08080; /* Delikatniejszy kolor dla info użytkownika */
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Flash Messages --- */
+.flash-messages {
+    width: 100%;
+    max-width: 850px;
+    margin-top: 1.5rem; /* Większy margines */
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+
+.flash-messages div {
+    padding: 12px 25px; /* Większy padding */
+    margin-bottom: 15px; /* Większy odstęp */
+    border-radius: 8px;
+    font-weight: 500; /* Umiarkowana grubość czcionki */
+    font-size: 0.95rem;
+    text-align: center;
+    border: 1px solid; /* Ramka dla wiadomości */
+    opacity: 0.95; /* Delikatna przezroczystość */
+}
+
+.flash-messages .alert-success {
+    background-color: #e6f7e9; /* Jasna zieleń */
+    color: #4a8d5f; /* Ciemniejsza zieleń */
+    border-color: #c8e6c9;
+}
+
+.flash-messages .alert-error {
+    background-color: #fde8ed; /* Jasny, zgaszony róż */
+    color: #cc607b; /* Ciemniejszy róż */
+    border-color: #f7d7df;
+}
+
+.flash-messages .alert-info {
+    background-color: #e0f2f7; /* Jasny błękit */
+    color: #4a819b; /* Ciemniejszy błękit */
+    border-color: #c7e0e7;
+}
+
+/* --- Formularze --- */
+form {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px; /* Bardziej zaokrąglone */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04); /* Lżejszy cień */
+  margin-top: 2rem;
+  border: 1px solid #f5e0e0; /* Delikatna ramka */
+}
+
+.form-group {
+  margin-bottom: 1.2rem; /* Większy odstęp */
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.6rem; /* Większy odstęp */
+  font-weight: 600;
+  color: #777; /* Delikatniejszy szary */
+  font-size: 0.95rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+textarea {
+  width: calc(100% - 24px); /* Dostosuj do paddingu */
+  padding: 12px; /* Większy padding */
+  border: 1px solid #e0e0e0; /* Delikatniejsza ramka */
+  border-radius: 8px; /* Zaokrąglone rogi */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="password"]:focus,
+.form-group input[type="date"]:focus,
+textarea:focus {
+    border-color: #e094a9; /* Różowy border po focusie */
+    box-shadow: 0 0 0 3px rgba(224, 148, 169, 0.2); /* Delikatny różowy cień focusa */
+    outline: none;
+}
+
+
+textarea {
+    resize: vertical;
+    min-height: 100px; /* Większa domyślna wysokość */
+}
+
+button, .button {
+  background: #e094a9; /* Główny różowy kolor */
+  color: white;
+  padding: 14px 30px; /* Większe przyciski */
+  border: none;
+  border-radius: 8px; /* Bardziej zaokrąglone */
+  cursor: pointer;
+  font-size: 1.15rem; /* Nieco większa czcionka */
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(224, 148, 169, 0.3); /* Subtelny różowy cień */
+}
+button:hover, .button:hover {
+  background: #c77c90; /* Ciemniejszy róż przy najechaniu */
+  transform: translateY(-2px); /* Większy efekt uniesienia */
+  box-shadow: 0 6px 15px rgba(224, 148, 169, 0.4);
+}
+
+.button.secondary-btn {
+    background-color: #a0a0a0; /* Zgaszony szary dla secondary */
+    box-shadow: 0 4px 10px rgba(160, 160, 160, 0.2);
+}
+.button.secondary-btn:hover {
+    background-color: #888888;
+    box-shadow: 0 6px 15px rgba(160, 160, 160, 0.3);
+}
+
+/* --- Stylizacja Notatek i Zadań --- */
+.notes-grid, .tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem; /* Większy odstęp między elementami */
+}
+
+.note, .task-item {
+  background: #ffffff;
+  padding: 1.8rem; /* Większy padding */
+  border-left: 6px solid #e094a9; /* Różowa ramka */
+  border-radius: 12px; /* Bardziej zaokrąglone */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06); /* Lżejszy cień */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note:hover, .task-item:hover {
+    transform: translateY(-3px); /* Delikatny efekt uniesienia przy najechaniu */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.note h3 {
+  margin: 0 0 0.7rem 0;
+  color: #b36b7b;
+}
+.note p {
+  margin: 0.7rem 0;
+  line-height: 1.6; /* Lepsza czytelność */
+}
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.8rem; /* Większy odstęp */
+  font-size: 0.9rem;
+  color: #888;
+}
+.note-category {
+    background-color: #f0e0e0; /* Jasny, zgaszony róż */
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    color: #885c6d;
+}
+
+
+
+/* Specyficzne style dla przycisków akcji w listach zadań/notatek */
+.note-actions, .task-actions {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 12px; /* Większy odstęp */
+    justify-content: flex-end;
+}
+
+/* Przycisk "Edytuj" w listach zadań/notatek - zmieniony rozmiar */
+.note-actions .button,
+.task-actions .button { /* Celujemy w 'a.button' lub 'button' w tych sekcjach */
+    padding: 8px 16px; /* Mniejszy padding */
+    font-size: 0.9rem; /* Mniejsza czcionka */
+    box-shadow: 0 2px 5px rgba(224, 148, 169, 0.2); /* Mniejszy, subtelniejszy cień */
+}
+.note-actions .button:hover,
+.task-actions .button:hover {
+    transform: translateY(-1px); /* Mniejszy efekt uniesienia */
+    box-shadow: 0 4px 8px rgba(224, 148, 169, 0.3);
+}
+
+/* Przycisk "Usuń" i jego formularz */
+form.delete-form { /* Specyficzny selektor dla formularza usuwania */
+    margin: 0; /* Usuń marginesy z formularza */
+    padding: 0; /* Usuń padding z formularza */
+    box-shadow: none; /* Usuń cień z formularza */
+    border: none; /* Usuń ramkę z formularza */
+    background: transparent; /* Upewnij się, że tło jest przezroczyste */
+    display: inline-block; /* Aby nie rozciągał się na całą szerokość */
+}
+
+button.delete-btn { /* Celujemy w sam przycisk */
+    background-color: #f44336; /* Klasyczny czerwony dla delete */
+    padding: 8px 16px; /* Mniejsze, aby pasowały do 'Edytuj' */
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(244, 67, 54, 0.2); /* Subtelny cień dla usuwania */
+    border-radius: 8px; /* Zaokrąglone rogi */
+}
+button.delete-btn:hover {
+    background-color: #d32f2f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem; /* Zwiększony odstęp dla czytelności */
+}
+
+.task-item.completed {
+    border-left-color: #81c784; /* Miękka zieleń dla ukończonych zadań */
+    opacity: 0.8;
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 15px; /* Większy odstęp między checkboxem a tekstem */
+}
+
+.task-content .toggle-form {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.task-content input[type="checkbox"] {
+    width: 22px; /* Nieco większy checkbox */
+    height: 22px;
+    cursor: pointer;
+    accent-color: #e094a9; /* Różowy kolor dla zaznaczonego checkboxa */
+}
+
+.task-item .task-text {
+    flex-grow: 1;
+    font-size: 1.15rem; /* Nieco większa czcionka */
+    word-break: break-word; /* Łamanie długich słów */
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #999; /* Jaśniejszy szary dla przekreślonego tekstu */
+}
+
+.task-due-date, .task-created-at {
+    font-size: 0.88rem;
+    color: #999;
+    white-space: nowrap;
+    margin-left: 10px; /* Dodatkowy margines, aby oddzielić od tekstu zadania */
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 2.5rem; /* Większy margines */
+}
+
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 12px;
+}
+
+.search-form button {
+    padding: 12px 25px;
+    font-size: 1rem;
+}
+
+.add-task-form, .add-note-form, .edit-task-form, .edit-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.add-task-form label, .edit-task-form label,
+.add-note-form label, .edit-note-form label {
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+/* Stopka */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 1.2rem 0; /* Większy padding */
+    margin-top: auto;
+    background-color: #f0e0e0; /* Delikatny różowy dla stopki */
+    color: #885c6d; /* Ciemniejszy róż dla tekstu */
+    font-size: 0.9rem;
+    border-top: 1px solid #e0d0d0; /* Delikatna ramka */
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  header nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  header ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .task-item {
+      flex-direction: column;
+      align-items: flex-start;
+  }
+  .task-actions {
+      width: 100%;
+      justify-content: flex-start;
+  }
+  .search-form {
+      flex-direction: column;
+  }
+  .search-form button {
+      width: 100%;
+  }
+  .note, .task-item {
+      padding: 1.2rem; /* Mniejszy padding na małych ekranach */
+  }
+  .note-actions, .task-actions {
+      gap: 8px; /* Mniejsze odstępy */
+  }
+  .note-actions .button, .task-actions .button {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+  }
+  .task-content {
+      flex-direction: column; /* Zmiana układu na małych ekranach */
+      align-items: flex-start;
+      gap: 5px;
+  }
+  .task-due-date, .task-created-at {
+      margin-left: 0; /* Usuń margines na małych ekranach */
+  }
+}
